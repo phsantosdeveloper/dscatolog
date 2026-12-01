@@ -46,6 +46,12 @@ public class CategoryService {
         return new CategoryDTO(category);
     }
 
+    @Transactional
+    public void delete(Long id) {
+        Category category = searchCategory(id);
+        categoryRepository.delete(category);
+    }
+
     public Category searchCategory(Long id) {
         return categoryRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Category not found"));
