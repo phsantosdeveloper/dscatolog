@@ -5,7 +5,7 @@ import com.example.dscatalog.entities.Category;
 import com.example.dscatalog.exceptions.ResourceNotFoundException;
 import com.example.dscatalog.repositories.CategoryRepository;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,8 +19,8 @@ public class CategoryService {
     }
 
     @Transactional(readOnly = true)
-    public Page<CategoryDTO> findAllPaged(PageRequest pageRequest) {
-        Page<Category> categories = categoryRepository.findAll(pageRequest);
+    public Page<CategoryDTO> findAll(Pageable pageable) {
+        Page<Category> categories = categoryRepository.findAll(pageable);
         return categories.map(category -> new CategoryDTO(category));
     }
 
